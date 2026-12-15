@@ -58,6 +58,7 @@
       <div>
         <h3 class="text-white font-bold text-base">Toko Sembako Juwita</h3>
         <p class="text-xs text-zinc-400 mt-1">Solusi belanja kebutuhan dapur hemat dan praktis.</p>
+        <p class="text-xs text-sky-400 font-semibold mt-1.5">💳 Pembayaran DANA: 081943391076</p>
       </div>
 
       <!-- Tautan Media Sosial -->
@@ -105,6 +106,17 @@
           <span id="cart-total" class="text-amber-400 font-extrabold text-xl">Rp 0</span>
         </div>
 
+        <!-- Info Pembayaran DANA -->
+        <div class="bg-sky-950/50 border border-sky-700/50 rounded-xl p-3 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider font-bold text-sky-400">Pembayaran via DANA</p>
+            <p id="dana-number-text" class="text-sm font-extrabold text-white tracking-wide mt-0.5">081943391076</p>
+          </div>
+          <button type="button" onclick="copyDana()" class="text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white px-3 py-1.5 rounded-lg transition active:scale-95">
+            Salin No.
+          </button>
+        </div>
+
         <form id="checkout-form" onsubmit="handleCheckout(event)" class="space-y-3 text-left">
           <div>
             <label class="block text-xs font-semibold text-zinc-300 mb-1">Nama Pembeli</label>
@@ -129,16 +141,23 @@
   <!-- JavaScript Logika Web -->
   <script>
     // =========================================================
-    // KONFIGURASI LINK & KONEKSI (UBAH BAGIAN INI)
+    // KONFIGURASI LINK & KONEKSI
     // =========================================================
-    const API_URL = "https://script.google.com/macros/s/AKfycbwTWzPxd1AzLoiPE6uid_9HI-kY33gcy_uocsCkhIDZ36KrB3V_7VGCKfRcHrSrm1Ei/exec"; // Tempel URL Apps Script (/exec)
-    const WA_ADMIN = "6287894025230"; // Nomor WhatsApp Toko (Gunakan awalan 62)
+    const API_URL = "https://script.google.com/macros/s/AKfycbzc8jkl4pT5zqJeCC_sA66krB4-YJRh1qqV6WqKTOvQSIn0Zfg7bd1g_Zx6atGR6STNHQ/exec";
+    const WA_ADMIN = "6287894025230";
+    const NO_DANA = "081943391076";
 
     // Update link WA di footer
     document.getElementById("footer-wa-link").href = `https://wa.me/${WA_ADMIN}`;
 
     let products = [];
     let cart = [];
+
+    function copyDana() {
+      navigator.clipboard.writeText(NO_DANA).then(() => {
+        alert("Nomor DANA (" + NO_DANA + ") berhasil disalin!");
+      });
+    }
 
     async function loadProducts() {
       try {
@@ -261,7 +280,8 @@
         payload.items.forEach(i => {
           textWA += `• ${i.nama} (${i.qty}x) = Rp ${(i.harga * i.qty).toLocaleString("id-ID")}\n`;
         });
-        textWA += `\n💰 *Total Belanja: Rp ${payload.total.toLocaleString("id-ID")}*\n\n`;
+        textWA += `\n💰 *Total Belanja: Rp ${payload.total.toLocaleString("id-ID")}*\n`;
+        textWA += `💳 *Transfer DANA:* ${NO_DANA}\n\n`;
         textWA += `Mohon diinformasikan ketersediaan stok & ongkos kirimnya. Terima kasih!`;
 
         // Redirect ke WhatsApp
